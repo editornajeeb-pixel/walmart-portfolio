@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Avenir Next", "Segoe UI Semibold", "Helvetica Neue", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-body: "Segoe UI", "Helvetica Neue", ui-sans-serif, system-ui, -apple-system, Roboto,
+    Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "SF Mono", "Cascadia Code", ui-monospace, Menlo, Consolas,
+    monospace;
+
+  --background: 210 25% 98%;
+  --foreground: 215 89% 8%;
+  --surface: 0 0% 100%;
+  --surface-2: 210 25% 96%;
+  --border: 216 21% 91%;
+  --muted: 216 21% 94%;
+  --muted-foreground: 217 11% 40%;
+
+  --primary: 215 89% 14%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 218 52% 54%;
+  --secondary-foreground: 0 0% 100%;
+
+  --accent: 46 68% 47%;
+  --accent-foreground: 215 89% 10%;
+
+  --success: 150 48% 35%;
+  --warning: 32 95% 44%;
+
+  --shadow-color: 215 89% 14%;
+}
+
+.dark {
+  --background: 220 49% 8%;
+  --foreground: 218 62% 95%;
+  --surface: 220 44% 12%;
+  --surface-2: 222 45% 16%;
+  --border: 222 39% 23%;
+  --muted: 222 40% 16%;
+  --muted-foreground: 216 18% 64%;
+
+  --primary: 220 82% 65%;
+  --primary-foreground: 220 49% 8%;
+
+  --secondary: 216 61% 69%;
+  --secondary-foreground: 220 49% 8%;
+
+  --accent: 46 72% 58%;
+  --accent-foreground: 220 49% 8%;
+
+  --success: 150 40% 52%;
+  --warning: 32 90% 58%;
+
+  --shadow-color: 220 60% 2%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+::selection {
+  background-color: hsl(var(--accent) / 0.35);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible focus states for accessibility (WCAG AA) */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid hsl(var(--secondary));
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.eyebrow {
+  letter-spacing: 0.12em;
+}
